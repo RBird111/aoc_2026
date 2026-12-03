@@ -1,7 +1,8 @@
 mod day_01;
+mod day_02;
 
 fn main() {
-    let days = vec![Box::new(day_01::Day1)];
+    let days: Vec<Box<dyn Day>> = vec![Box::new(day_01::Day1), Box::new(day_02::Day2)];
     days.into_iter().for_each(print_day);
 }
 

@@ -1,0 +1,67 @@
+pub struct Day2;
+
+impl crate::Day for Day2 {
+    fn day_u32(&self) -> u32 {
+        2
+    }
+
+    fn part_1(&self) -> String {
+        let input = include_str!("../data/day_02.txt");
+        Self::solve_part_1(input).to_string()
+    }
+
+    fn part_2(&self) -> String {
+        let input = include_str!("../data/day_02.txt");
+        Self::solve_part_2(input).to_string()
+    }
+}
+
+impl Day2 {
+    fn solve_part_1(input: &str) -> u32 {
+        let (mut idx, pattern) = (0, b"roygbv");
+        for b in Self::process_input(input) {
+            idx += 1;
+            while pattern[idx % pattern.len()] != b {
+                idx += 1;
+            }
+        }
+        idx as _
+    }
+
+    fn solve_part_2(input: &str) -> u32 {
+        0
+    }
+
+    fn process_input(input: &str) -> Vec<u8> {
+        input.lines().flat_map(|l| l.bytes()).collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_part_1_1() {
+        let input = include_str!("../data/day_02_test_01.txt");
+        let expected = 16;
+        let actual = Day2::solve_part_1(input);
+        assert_eq!(expected, actual);
+    }
+
+    #[test]
+    fn test_part_1_2() {
+        let input = include_str!("../data/day_02_test_02.txt");
+        let expected = 11;
+        let actual = Day2::solve_part_1(input);
+        assert_eq!(expected, actual);
+    }
+
+    #[test]
+    fn test_part_2() {
+        let input = include_str!("../data/day_02_test_01.txt");
+        let expected = 193050;
+        let actual = Day2::solve_part_2(input);
+        assert_eq!(expected, actual);
+    }
+}
