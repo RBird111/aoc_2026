@@ -9,12 +9,12 @@ impl crate::Day for Day1 {
     }
 
     fn part_1(&self) -> String {
-        let input = include_str!("../data/day01.txt");
+        let input = include_str!("../data/day_01.txt");
         Self::solve_part_1(input).to_string()
     }
 
     fn part_2(&self) -> String {
-        let input = include_str!("../data/day01.txt");
+        let input = include_str!("../data/day_01.txt");
         Self::solve_part_2(input).to_string()
     }
 }
@@ -54,7 +54,7 @@ mod tests {
 
     #[test]
     fn test_part_1() {
-        let input = include_str!("../data/day01_test.txt");
+        let input = include_str!("../data/day_01_test.txt");
         let expected = 186276;
         let actual = Day1::solve_part_1(input);
         assert_eq!(expected, actual);
@@ -62,8 +62,8 @@ mod tests {
 
     #[test]
     fn test_part_2() {
-        let input = include_str!("../data/day01_test.txt");
-        let expected = 193050;
+        let input = include_str!("../data/day_01_test.txt");
+        let expected = 193_050;
         let actual = Day1::solve_part_2(input);
         assert_eq!(expected, actual);
     }
