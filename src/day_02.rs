@@ -18,18 +18,28 @@ impl crate::Day for Day2 {
 
 impl Day2 {
     fn solve_part_1(input: &str) -> u32 {
+        Self::calc_pat_dist(Self::process_input(input))
+    }
+
+    fn solve_part_2(input: &str) -> u32 {
+        let mut data = Self::process_input(input);
+        data.sort_unstable_by(|&a, &b| {
+            let a_dist = Self::calc_pat_dist(vec![b'r', a]);
+            let b_dist = Self::calc_pat_dist(vec![b'r', b]);
+            b_dist.cmp(&a_dist)
+        });
+        Self::calc_pat_dist(data)
+    }
+
+    fn calc_pat_dist(pat: Vec<u8>) -> u32 {
         let (mut idx, pattern) = (0, b"roygbv");
-        for b in Self::process_input(input) {
+        for b in pat {
             idx += 1;
             while pattern[idx % pattern.len()] != b {
                 idx += 1;
             }
         }
         idx as _
-    }
-
-    fn solve_part_2(input: &str) -> u32 {
-        0
     }
 
     fn process_input(input: &str) -> Vec<u8> {
@@ -58,9 +68,25 @@ mod tests {
     }
 
     #[test]
-    fn test_part_2() {
-        let input = include_str!("../data/day_02_test_01.txt");
-        let expected = 193050;
+    fn test_part_2_1() {
+        let input = include_str!("../data/day_02_test_03.txt");
+        let expected = 32;
+        let actual = Day2::solve_part_2(input);
+        assert_eq!(expected, actual);
+    }
+
+    #[test]
+    fn test_part_2_2() {
+        let input = include_str!("../data/day_02_test_04.txt");
+        let expected = 33;
+        let actual = Day2::solve_part_2(input);
+        assert_eq!(expected, actual);
+    }
+
+    #[test]
+    fn test_part_2_3() {
+        let input = include_str!("../data/day_02_test_05.txt");
+        let expected = 55;
         let actual = Day2::solve_part_2(input);
         assert_eq!(expected, actual);
     }
