@@ -1,8 +1,9 @@
 mod day_01;
 mod day_02;
+mod day_03;
 
 fn main() {
-    let days: Vec<Box<dyn Day>> = vec![Box::new(day_01::Day1), Box::new(day_02::Day2)];
+    let days: [&dyn Day; 3] = [&day_01::Day1, &day_02::Day2, &day_03::Day3];
     days.into_iter().for_each(print_day);
 }
 
@@ -12,7 +13,7 @@ pub trait Day {
     fn part_2(&self) -> String;
 }
 
-fn print_day<T: Day + ?Sized>(day: Box<T>) {
+fn print_day<T: Day + ?Sized>(day: &T) {
     println!("[DAY {}]:", day.day_u32());
     println!("\tPART 1: {}", day.part_1());
     println!("\tPART 2: {}\n", day.part_2());
