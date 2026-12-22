@@ -25,10 +25,10 @@ impl Day3 {
             .filter(|&(r, c)| data[r][c] == b'#')
             .map(|(r, c)| {
                 (1..(rows - r).min(cols - c))
-                    .filter(|&n| {
-                        [data[r + n][c], data[r][c + n], data[r + n][c + n]]
+                    .filter(|&size| {
+                        [(r + size, c), (r, c + size), (r + size, c + size)]
                             .iter()
-                            .all(|&b| b == b'#')
+                            .all(|&(r, c)| data[r][c] == b'#')
                     })
                     .count() as u32
             })
@@ -36,7 +36,32 @@ impl Day3 {
     }
 
     fn solve_part_2(input: &str) -> u32 {
-        0
+        let data = Self::process_input(input);
+        let (rows, cols) = (data.len(), data.first().unwrap_or(&vec![]).len());
+        (0..rows)
+            .flat_map(|r| (0..cols).map(move |c| (r, c)))
+            .filter(|&(r, c)| data[r][c] == b'#')
+            .map(|(r, c)| {
+                (1..(rows - r))
+                    .flat_map(|size| {
+                        (0..size)
+                            .map(move |rot| (rot, size))
+                            .filter(|&(rot, size)| {
+                                [
+                                    ((r + size).checked_sub(rot), c.checked_sub(rot)),
+                                    (Some(r + rot), (c + size).checked_sub(rot)),
+                                    (Some(r + size), (c + size).checked_sub(2 * rot)),
+                                ]
+                                .iter()
+                                .all(|&(r, c)| match (r, c) {
+                                    (Some(r), Some(c)) if c < cols => data[r][c] == b'#',
+                                    _ => false,
+                                })
+                            })
+                    })
+                    .count() as u32
+            })
+            .sum()
     }
 
     fn process_input(input: &str) -> Vec<Vec<u8>> {
@@ -73,9 +98,17 @@ mod tests {
     }
 
     #[test]
-    fn test_part_2() {
-        let input = include_str!("../data/day_03_test_01.txt");
-        let expected = 193_050;
+    fn test_part_2_1() {
+        let input = include_str!("../data/day_03_test_04.txt");
+        let expected = 5;
+        let actual = Day3::solve_part_2(input);
+        assert_eq!(expected, actual);
+    }
+
+    #[test]
+    fn test_part_2_2() {
+        let input = include_str!("../data/day_03_test_05.txt");
+        let expected = 6;
         let actual = Day3::solve_part_2(input);
         assert_eq!(expected, actual);
     }
