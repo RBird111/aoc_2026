@@ -6,12 +6,12 @@ impl crate::Day for Day2 {
     }
 
     fn part_1(&self) -> String {
-        let input = include_str!("../data/day_02/day_02.txt");
+        let input = include_str!("../data/day_02/main.txt");
         Self::solve_part_1(input).to_string()
     }
 
     fn part_2(&self) -> String {
-        let input = include_str!("../data/day_02/day_02.txt");
+        let input = include_str!("../data/day_02/main.txt");
         Self::solve_part_2(input).to_string()
     }
 }
@@ -53,7 +53,7 @@ mod tests {
 
     #[test]
     fn test_part_1_1() {
-        let input = include_str!("../data/day_02/day_02_test_01.txt");
+        let input = include_str!("../data/day_02/tc_01.txt");
         let expected = 16;
         let actual = Day2::solve_part_1(input);
         assert_eq!(expected, actual);
@@ -61,7 +61,7 @@ mod tests {
 
     #[test]
     fn test_part_1_2() {
-        let input = include_str!("../data/day_02/day_02_test_02.txt");
+        let input = include_str!("../data/day_02/tc_02.txt");
         let expected = 11;
         let actual = Day2::solve_part_1(input);
         assert_eq!(expected, actual);
@@ -69,7 +69,7 @@ mod tests {
 
     #[test]
     fn test_part_2_1() {
-        let input = include_str!("../data/day_02/day_02_test_03.txt");
+        let input = include_str!("../data/day_02/tc_03.txt");
         let expected = 32;
         let actual = Day2::solve_part_2(input);
         assert_eq!(expected, actual);
@@ -77,7 +77,7 @@ mod tests {
 
     #[test]
     fn test_part_2_2() {
-        let input = include_str!("../data/day_02/day_02_test_04.txt");
+        let input = include_str!("../data/day_02/tc_04.txt");
         let expected = 33;
         let actual = Day2::solve_part_2(input);
         assert_eq!(expected, actual);
@@ -85,7 +85,7 @@ mod tests {
 
     #[test]
     fn test_part_2_3() {
-        let input = include_str!("../data/day_02/day_02_test_05.txt");
+        let input = include_str!("../data/day_02/tc_05.txt");
         let expected = 55;
         let actual = Day2::solve_part_2(input);
         assert_eq!(expected, actual);
