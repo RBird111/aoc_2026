@@ -17,35 +17,36 @@ impl crate::Day for Day4 {
 }
 
 impl Day4 {
-    fn solve_part_1(input: &str) -> u32 {
+    fn solve_part_1(input: &str) -> usize {
         let data = Self::process_input(input);
-        let mut sum = 0;
-        for row in data {
-            'outer: for size in 1..row.len() {
-                let mut base = vec![b'?'; size];
-                for chunk in row.chunks(size) {
-                    for (i, &c) in chunk.iter().enumerate() {
-                        match (c, base[i]) {
-                            (a, b) if a == b => (),
-                            (b'?', _b) => (),
-                            (a, b'?') => base[i] = a,
-                            _ => continue 'outer,
-                        }
-                    }
-                }
-                sum += size;
-                break 'outer;
-            }
-        }
-        sum as _
+        data.iter()
+            .filter_map(|row| (1..=row.len()).find(|&size| Self::test_len(row, size)))
+            .sum()
     }
 
     fn solve_part_2(input: &str) -> u32 {
         0
     }
 
-    fn process_input(input: &str) -> Vec<Vec<u8>> {
-        input.lines().map(|l| l.as_bytes().to_vec()).collect()
+    fn test_len(row: &[u8], len: usize) -> bool {
+        for i in 0..len {
+            let (mut pos, mut base) = (i, b'?');
+            while pos < row.len() {
+                let test = row[pos];
+                if base == b'?' {
+                    base = test;
+                }
+                if test != b'?' && base != test {
+                    return false;
+                }
+                pos += len;
+            }
+        }
+        true
+    }
+
+    fn process_input(input: &str) -> Vec<&[u8]> {
+        input.lines().map(|l| l.as_bytes()).collect()
     }
 }
 
