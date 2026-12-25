@@ -53,7 +53,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_part_1_1() {
+    fn part_1_1() {
         let input = include_str!("../data/day_01/tc_01.txt");
         let expected = 186276;
         let actual = Day1::solve_part_1(input);
@@ -61,7 +61,7 @@ mod tests {
     }
 
     #[test]
-    fn test_part_2_1() {
+    fn part_2_1() {
         let input = include_str!("../data/day_01/tc_01.txt");
         let expected = 193_050;
         let actual = Day1::solve_part_2(input);
