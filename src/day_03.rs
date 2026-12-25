@@ -65,7 +65,7 @@ impl Day3 {
     }
 
     fn process_input(input: &str) -> Vec<Vec<u8>> {
-        input.lines().map(|l| l.as_bytes().to_owned()).collect()
+        input.lines().map(|l| l.as_bytes().to_vec()).collect()
     }
 }
 

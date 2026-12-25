@@ -1,9 +1,10 @@
 mod day_01;
 mod day_02;
 mod day_03;
+mod day_04;
 
 fn main() {
-    let days: [&dyn Day; 3] = [&day_01::Day1, &day_02::Day2, &day_03::Day3];
+    let days: [&dyn Day; 4] = [&day_01::Day1, &day_02::Day2, &day_03::Day3, &day_04::Day4];
     days.into_iter().for_each(print_day);
 }
 
