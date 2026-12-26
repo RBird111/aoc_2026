@@ -18,14 +18,17 @@ impl crate::Day for Day4 {
 
 impl Day4 {
     fn solve_part_1(input: &str) -> usize {
-        let data = Self::process_input(input);
+        let data = Self::process_part_1_input(input);
         data.iter()
             .filter_map(|row| (1..=row.len()).find(|&size| Self::test_len(row, size)))
             .sum()
     }
 
-    fn solve_part_2(input: &str) -> u32 {
-        0
+    fn solve_part_2(input: &str) -> usize {
+        let data = Self::process_part_2_input(input);
+        (1..data.len())
+            .find(|&size| Self::test_len(&data, size))
+            .unwrap_or(0)
     }
 
     fn test_len(row: &[u8], len: usize) -> bool {
@@ -45,8 +48,12 @@ impl Day4 {
         true
     }
 
-    fn process_input(input: &str) -> Vec<&[u8]> {
+    fn process_part_1_input(input: &str) -> Vec<&[u8]> {
         input.lines().map(|l| l.as_bytes()).collect()
+    }
+
+    fn process_part_2_input(input: &str) -> Vec<u8> {
+        input.lines().flat_map(|l| l.bytes()).collect()
     }
 }
 
@@ -59,6 +66,14 @@ mod tests {
         let input = include_str!("../data/day_04/tc_01.txt");
         let expected = 16;
         let actual = Day4::solve_part_1(input);
+        assert_eq!(expected, actual);
+    }
+
+    #[test]
+    fn part_1_2() {
+        let input = include_str!("../data/day_04/tc_02.txt");
+        let expected = 16;
+        let actual = Day4::solve_part_2(input);
         assert_eq!(expected, actual);
     }
 }
