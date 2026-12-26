@@ -18,14 +18,18 @@ impl crate::Day for Day4 {
 
 impl Day4 {
     fn solve_part_1(input: &str) -> usize {
-        let data = Self::process_part_1_input(input);
+        let data = Self::process_input(input);
         data.iter()
             .filter_map(|row| (1..=row.len()).find(|&size| Self::test_len(row, size)))
             .sum()
     }
 
     fn solve_part_2(input: &str) -> usize {
-        let data = Self::process_part_2_input(input);
+        let data: Vec<_> = Self::process_input(input)
+            .into_iter()
+            .flatten()
+            .copied()
+            .collect();
         (1..data.len())
             .find(|&size| Self::test_len(&data, size))
             .unwrap_or(0)
@@ -48,12 +52,8 @@ impl Day4 {
         true
     }
 
-    fn process_part_1_input(input: &str) -> Vec<&[u8]> {
+    fn process_input(input: &str) -> Vec<&[u8]> {
         input.lines().map(|l| l.as_bytes()).collect()
-    }
-
-    fn process_part_2_input(input: &str) -> Vec<u8> {
-        input.lines().flat_map(|l| l.bytes()).collect()
     }
 }
 
